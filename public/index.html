@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Placement Prep Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">STUDENT PRODUCTIVITY</p>
+      <h1>Placement Prep Tracker</h1>
+      <p class="subtitle">Organise your skills, practice and placement preparation.</p>
+    </div>
+    <span class="badge">Student dashboard</span>
+  </header>
+
+  <main class="container">
+    <section class="stats">
+      <article class="stat-card"><span>Total tasks</span><strong id="totalCount">0</strong></article>
+      <article class="stat-card"><span>Completed</span><strong id="doneCount">0</strong></article>
+      <article class="stat-card"><span>Pending</span><strong id="pendingCount">0</strong></article>
+      <article class="stat-card"><span>Progress</span><strong id="progressPercent">0%</strong></article>
+    </section>
+
+    <section class="panel">
+      <p class="eyebrow">YOUR WORK</p>
+      <h2>Add a preparation task</h2>
+      <form id="taskForm" class="task-form">
+        <label>Task name
+          <input id="taskName" type="text" placeholder="e.g. Revise SQL joins" maxlength="80" required>
+        </label>
+        <label>Category
+          <select id="taskCategory">
+            <option>DSA</option><option>Java</option><option>DBMS</option>
+            <option>Operating Systems</option><option>Projects</option><option>Interview</option><option>Other</option>
+          </select>
+        </label>
+        <button type="submit">Add task</button>
+      </form>
+      <p class="hint">Tasks are stored by the Node.js backend in a server-side JSON file.</p>
+      <p id="statusMessage" class="status" role="status"></p>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">STAY CONSISTENT</p><h2>My preparation tasks</h2></div>
+        <select id="filterTasks" aria-label="Filter tasks">
+          <option value="all">All tasks</option><option value="pending">Pending</option><option value="done">Completed</option>
+        </select>
+      </div>
+      <div id="taskList" class="task-list"></div>
+      <p id="emptyMessage" class="empty">No tasks yet. Add your first preparation task above.</p>
+    </section>
+
+    <section class="panel">
+      <p class="eyebrow">QUICK CHECKLIST</p><h2>Core placement areas</h2>
+      <div class="skill-tags"><span>Data Structures</span><span>OOP</span><span>DBMS & SQL</span><span>Operating Systems</span><span>Computer Networks</span><span>Projects</span><span>Communication</span></div>
+    </section>
+    <footer>Placement Prep Tracker · Student learning project</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
